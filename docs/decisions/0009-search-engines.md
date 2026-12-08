@@ -12,7 +12,11 @@ series and events. Neither host had a sitemap.
 ## Decision
 
 - **labs.confref.org:** `/sitemap.xml` lists the pages of the labs (those of the site, the search, the map, the
-  dashboard), made by Hugo (`site/layouts/sitemap.xml`); `/robots.txt` allows everything and names it.
+  dashboard), made by Hugo (`site/layouts/sitemap.xml`). `/robots.txt` (`site/layouts/robots.txt`) names it and the
+  sitemap of id.confref.org, and keeps crawlers out of the search results with a query, filters or another order
+  (`Disallow: /search/?`, with `Allow` for the plain lists `?page=`, `?kind=series`, `?kind=event` and their pages)
+  and out of their JSON twins (`/api/search`): their combinations are endless (crawlers paged through them by the
+  thousand), and the landing pages are in the sitemaps.
 - **id.confref.org:** the application answers `/robots.txt` (everything allowed, the sitemap named) and `/sitemap.xml`,
   a sitemap index of `/sitemaps/series-<n>.xml` and `/sitemaps/events-<n>.xml` with at most 40,000 addresses each
   (`apps/graph/sitemap.py`). They list the landing page (`<IRI>.html`, the canonical address of the page) of every
@@ -20,7 +24,7 @@ series and events. Neither host had a sitemap.
   date the index was built. Made from the index at each request, they follow every new load.
 - **The search pages** name themselves with their parameters as canonical address. The plain lists (all, all series,
   all events, in pages) can be indexed; the results of a query, a filter or another order have
-  `<meta name="robots" content="noindex, follow">`: their links are followed, the pages are not indexed.
+  `<meta name="robots" content="noindex, follow">` as well, for the crawlers that reach them all the same.
 - The sitemaps are registered with the search engines (Google Search Console, Bing Webmaster Tools) by the owner of
   the domains.
 

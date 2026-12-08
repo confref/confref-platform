@@ -1,4 +1,14 @@
+# Search results with a query, filters or another order: not crawled (endless combinations; the landing pages are in
+# the sitemap of id.confref.org). The plain lists (all, all series, all events, in pages) can be crawled. Their JSON
+# twins (/api/search) not at all. Decision 0009.
 User-agent: *
-Disallow:
+Disallow: /search/?
+Allow: /search/?page=
+Allow: /search/?kind=series$
+Allow: /search/?kind=event$
+Allow: /search/?kind=series&page=
+Allow: /search/?kind=event&page=
+Disallow: /api/search
 
 Sitemap: {{ "sitemap.xml" | absURL }}
+Sitemap: {{ site.Params.id }}sitemap.xml
