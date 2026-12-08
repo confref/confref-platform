@@ -1,0 +1,11 @@
+{{- /* the pages of labs.confref.org: those of the site (the kit fragments are not listed) and those of the application
+   and the map (params.sitemapExtra). The landing pages have id.confref.org as canonical and are not listed here. */ -}}
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{{- range sort (where site.Pages "Kind" "in" (slice "home" "page")) "RelPermalink" }}
+  <url><loc>{{ .Permalink }}</loc></url>
+{{- end }}
+{{- range site.Params.sitemapExtra }}
+  <url><loc>{{ . | absURL }}</loc></url>
+{{- end }}
+</urlset>

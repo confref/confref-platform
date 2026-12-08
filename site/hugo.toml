@@ -3,12 +3,15 @@
 baseURL = "https://labs.confref.org/"
 languageCode = "en"
 title = "confref labs"
-disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
+disableKinds = ["taxonomy", "term", "RSS"]
+enableRobotsTXT = true
 
 [params]
 www = "https://www.confref.org/"
 id = "https://id.confref.org/"
 github = "https://github.com/confref"
+# pages of labs outside the Hugo site, listed in /sitemap.xml with the pages of the site (layouts/sitemap.xml)
+sitemapExtra = ["/search/", "/map/", "/dashboard/"]
 description = "Services on the confref identifiers of academic conferences: search, map, SPARQL and APIs. In beta."
 
 [markup.goldmark.renderer]
