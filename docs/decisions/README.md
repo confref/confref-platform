@@ -12,3 +12,4 @@ One file per decision, numbered in order. A decision is changed by a new record 
 | [0006](0006-labs-design.md) | The design of the labs: the project site's, set apart, everything in beta | accepted | 2026-11-09 |
 | [0007](0007-map.md) | The map as a showcase of its own (confref-map) | accepted | 2026-11-09 |
 | [0008](0008-feedback.md) | Feedback: a button in the labs header prepares an issue on confref-data (systematic errors); single facts at their source | accepted | 2026-11-09 |
+| [0009](0009-search-engines.md) | Search engines: sitemaps and robots.txt on labs and id; search pages canonical with their parameters, queries and filters noindex | accepted | 2026-12-08 |

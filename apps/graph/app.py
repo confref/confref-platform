@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""The platform's application (decision 0003): the documents of our IRIs on id.confref.org (resolve.py, pages.py),
-and on labs.confref.org the search, the APIs, the reconciliation service, the calendars and the dashboard.
+"""The platform's application (decision 0003): the documents of our IRIs on id.confref.org (resolve.py, pages.py) and
+its robots.txt and sitemaps (sitemap.py), and on labs.confref.org the search, the APIs, the reconciliation service,
+the calendars and the dashboard.
 Standard library only; behind nginx, which adds the kit (SSI) and serves the static site, the map and the SPARQL
 endpoint.
 
@@ -26,6 +27,7 @@ import config
 import dashboard
 import resolve
 import search
+import sitemap
 from common import Response, close_db, error_page
 
 ID_PATHS = re.compile(r"^/(series|event|data|datasets|ontology|dumps)(/|$)")
@@ -83,7 +85,7 @@ def route(host, path, qs, accept, body=None):
             return resolve.resolve(path[1:], accept)
         if path.startswith("/kit/") and config.KIT_DIR:
             return static(Path(config.KIT_DIR).parent, path)
-        return resolve.not_found(path[1:])
+        return sitemap.route(path) or resolve.not_found(path[1:])
     # labs (and local tests: one server for both)
     if path in ("/search", "/api", "/dashboard", "/map", "/sparql"):
         return Response(301, "", "text/plain", {"Location": path + "/"})

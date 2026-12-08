@@ -247,7 +247,11 @@ def view(qs):
 {nav}
 <p class="muted small">As JSON: <a href="{esc(api_url)}">{esc(api_url)}</a></p>
 </div></div>"""
-    return page("Search", body, area="search", canonical=labs("/search/"))
+    # for search engines: each list is its own page (canonical with its parameters); only the plain lists (all, all
+    # series, all events, in pages) are indexed, the results of a query, a filter or another order are followed only
+    listing = not any(p[k] for k in ("q", "field", "discipline", "series", "country", "mode", "from", "to", "sort"))
+    robots = "" if listing else '<meta name="robots" content="noindex, follow">'
+    return page("Search", body, head=robots, area="search", canonical=labs(url_with(p, page=p["page"])))
 
 
 def hidden(p, exclude=()):
