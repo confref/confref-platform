@@ -26,7 +26,7 @@ import config
 import dashboard
 import resolve
 import search
-from common import Response, error_page
+from common import Response, close_db, error_page
 
 ID_PATHS = re.compile(r"^/(series|event|data|datasets|ontology|dumps)(/|$)")
 SITE = os.environ.get("CR_SITE_DIR")
@@ -68,6 +68,8 @@ class Handler(BaseHTTPRequestHandler):
         except Exception:                                   # one broken view must not take the app down
             traceback.print_exc()
             self.send(error_page(500, "Something went wrong", "The error was logged."))
+        finally:
+            close_db()
 
     def do_POST(self):
         n = int(self.headers.get("Content-Length") or 0)

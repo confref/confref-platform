@@ -95,6 +95,15 @@ def db():
     return c
 
 
+def close_db():
+    """Close the connection of this thread. The server runs each request in a thread of its own; a connection left
+    open stays open after its thread ends, until the process runs out of file descriptors."""
+    c = getattr(_local, "conn", None)
+    if c is not None:
+        _local.conn = None
+        c.close()
+
+
 def triples_of(iri):
     row = db().execute("SELECT nt FROM subject WHERE iri = ?", (iri,)).fetchone()
     if not row:
